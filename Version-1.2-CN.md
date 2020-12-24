@@ -1,24 +1,16 @@
 ## [README Of English](https://github.com/yinfuyuan/php-enum/wiki/Version-1.2)
 
-## 概述
-
-阅读此文档时，假设您已经了解枚举的基本概念。否则你可能会对文档中的部分内容感到困惑。
-枚举在每个项目中都有可能会被用到，在PHP中通常使用一组常量或一组静态变量来代替枚举。但在属性之间存在着组合或关联关系的复杂情景中，使用枚举会大大降低开发和维护成本。
-PHP官方通过SPL类库已经为我们提供了枚举类[SplEnum](https://www.php.net/manual/en/class.splenum.php) ，但首先你需要以扩展的方式安装它，其次它通常需要再次封装才能很好的使用。
-此枚举类通过参考[JAVA枚举](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html) ，实现了一个简单易用但功能强大的枚举类库。
-
 ## 安装
 
-    composer require phpenum/phpenum
+    composer require phpenum/phpenum 1.2
     
 ## 文档
 
-在定义枚举时只有通过public或protected修饰的const关键字定义的常量才会被枚举类识别，其中public可以省略。
 所有枚举类都是抽象类，枚举类构造方式是受保护的，无法进行实例化，只能通过枚举类提供的方法获取枚举单例。
 受PHP的浮点类型精度影响，当枚举的属性包含浮点类型值时,不应该信任任何基于该浮点类型比对或查寻的结果。详见 [浮点精度描述](https://www.php.net/manual/en/language.types.float.php)
 在同一个枚举对象中包含相同的枚举常量值时，应该在定义和使用的过程中都使用前缀进行分组使用，否则你不应该信任使用具有相同枚举常量值对比或查找的结果。
 
-* ### 基础枚举 [源码](https://github.com/yinfuyuan/php-enum/blob/master/src/Enum.php) [测试用例](https://github.com/yinfuyuan/php-enum/blob/master/tests/EnumTest.php)
+* ### 基础枚举 [源码](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/Enum.php) [测试用例](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/tests/EnumTest.php)
 
 基础枚举为单值类型枚举，枚举类没有对枚举常量值进行强制类型约束，但你应该使每组枚举常量值的类型始终相同。
 基础枚举中所有的getter方法都省略了get，这其实是为了其子类实现getter做了预留。
@@ -64,7 +56,7 @@ count               : 【静态方法】返回枚举属性的数量，如果指�
     UserEnum::byValue(1,'SEX'); // 如果当前组有未创建的实例，会创建当前组所有未创建的枚举常量值的实例，然后返回当前实例
     UserEnum::enums('SEX')['SEX_MAN']; // 如果当前组有未创建的实例，会创建当前组所有未创建的枚举常量值的实例，然后返回当前实例
 
-* ### 列表枚举 [源码](https://github.com/yinfuyuan/php-enum/blob/master/src/ListEnum.php) [测试用例](https://github.com/yinfuyuan/php-enum/blob/master/tests/ListEnumTest.php)
+* ### 列表枚举 [源码](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/ListEnum.php) [测试用例](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/tests/ListEnumTest.php)
 
 列表枚举继承于基础枚举，为多值类型枚举，其中的多值是通过数组元素来实现的，所以枚举常量值的类型必须定义为数组，且数组的长度也要通过列表枚举类的 **length** 方法指定。
 列表枚举需要为枚举常量中每一个数组元素定义一个私有属性作为载体，然后通过重写列表枚举类的 **ListEnum** 方法将接受到的数据元素分配到固定属性，通常使用 [list](https://www.php.net/manual/en/function.list.php) 来进行分配。
@@ -131,7 +123,7 @@ length              :【静态方法】返回列表枚举常量值元素的个�
     CityEnum::enums('CITY'); // 获取所有城市枚举
     CityEnum::enums('city', false); // 获取所有城市枚举
     
-* ### 数组枚举 [源码](https://github.com/yinfuyuan/php-enum/blob/master/src/ArrayEnum.php) [测试用例](https://github.com/yinfuyuan/php-enum/blob/master/tests/ArrayEnumTest.php)
+* ### 数组枚举 [源码](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/ArrayEnum.php) [测试用例](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/tests/ArrayEnumTest.php)
 
 数组枚举继承于列表枚举，为双值类型枚举，数组枚举常量值始终有两个元素，第一个元素作为key，第二个元素作为value。
 数组枚举中value含义将不再是枚举常量值，而是常量值中的第二个元素， **valueEquals** **hasValue** **byValue** 这些继承与基础枚举的方法都已被重写并使用常量值中的第二个元素作为value。

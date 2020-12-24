@@ -1,27 +1,16 @@
 ## [中文文档](https://github.com/yinfuyuan/php-enum/wiki/Version-1.2-CN)
 
-# Overview
-
-As you read this document, assume that you already understand the basic concepts of enumerations. Otherwise you might be confused by parts of the document.
-
-Enumerations maybe used in every project, and in PHP they are usually replaced by a set of constants or static variables. But in complex situations where there are combinations or associations between attributes, using enumerations can significantly reduce development and maintenance costs.
-
-PHP official by SPL class library has provided us enumeration class [SplEnum](https://www.php.net/manual/en/class.splenum.php) , but first you need to install it in the form of extension, secondly it usually need to encapsulation to good use.
-
-This enum class by reference [JAVA Enum](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html) , which implements a simple and easy to use but powerful enum class library.
-
 ## Install
 
-    $ composer require phpenum/phpenum
+    $ composer require phpenum/phpenum 1.2
     
 ## Document
 
-When defining an enumeration, only constants defined by the const keyword decorated with public or protected will be recognized by the enumeration class, where public can be omitted.
 All enumeration classes are abstract classes. Enumeration classes are constructed in a protected way that cannot be instantiated and can only be obtained through the methods provided by enumeration classes.
 Because of PHP's floating-point type precision, when an enumerated property contains a floating-point type value, you should not trust any alignment or lookup based on that floating-point type. See [floating point precision](https://www.php.net/manual/en/language.types.float.php) .
 If you have the same enumeration constant value in the same enumeration object, you should use prefixes in both the definition and the use of the group, otherwise you should not trust the results of a comparison or lookup with the same enumeration constant value.
 
-* ### Enum [src](https://github.com/yinfuyuan/php-enum/blob/master/src/Enum.php) [tests](https://github.com/yinfuyuan/php-enum/blob/master/tests/EnumTest.php)
+* ### Enum [src](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/Enum.php) [tests](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/tests/EnumTest.php)
 
 The base enumeration is single-value type enumeration. The enumeration class does not enforce type constraints on the enumeration constant values, but you should always make each set of enumeration constant values of the same type.
 All getters in the base enumeration omit get, which is reserved for subclasses that implement getters.
@@ -67,7 +56,7 @@ The enumeration object can be obtained through the following method. The enumera
     UserEnum::byValue(1,'SEX'); // If the current group has uncreated instances, an instance of all uncreated enumeration constant values for the current group is created, and then the current instance is returned
     UserEnum::enums('SEX')['SEX_MAN']; // If the current group has uncreated instances, an instance of all uncreated enumeration constant values for the current group is created, and then the current instance is returned
     
-* ### ListEnum [src](https://github.com/yinfuyuan/php-enum/blob/master/src/ListEnum.php) [tests](https://github.com/yinfuyuan/php-enum/blob/master/tests/ListEnumTest.php)
+* ### ListEnum [src](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/ListEnum.php) [tests](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/tests/ListEnumTest.php)
 
 List enumeration inherits from the base enumeration and is many-valued, where many-values are implemented by array elements, so the type of the enumeration constant value must be defined as an array, and the length of the array must be specified by the **length** method of the list enumeration class.
 List enumeration for enum constants in each array element defines a private property as the carrier, and then rewrite the list enumeration class ListEnum * * * * method will receive the data elements assigned to fixed property, often use [list](https://www.php.net/manual/en/function.list.php) for distribution.
@@ -134,7 +123,7 @@ Gets cities to enumerate all provinces and cities, respectively
     CityEnum::enums('CITY'); // Gets all city enumerations
     CityEnum::enums('city', false); // Gets all city enumerations
     
-* ### ArrayEnum [src](https://github.com/yinfuyuan/php-enum/blob/master/src/ArrayEnum.php) [tests](https://github.com/yinfuyuan/php-enum/blob/master/tests/ArrayEnumTest.php)
+* ### ArrayEnum [src](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/ArrayEnum.php) [tests](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/tests/ArrayEnumTest.php)
 
 Array enumeration inherits from list enumeration, for double-value type enumeration, array enumeration constant value always has two elements, the first element is the key, the second element is the value.
 **valueEquals** *hasValue** *byValue** These inherited and underlying enumeration methods have been overridden to use the second element of the constant value as value.
