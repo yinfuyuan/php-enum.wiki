@@ -1,4 +1,4 @@
-## [中文文档](https://github.com/yinfuyuan/php-enum/wiki/Home)
+## [中文文档](https://github.com/yinfuyuan/php-enum/wiki/Home-CN)
 
 # PHPEnum
 
