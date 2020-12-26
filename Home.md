@@ -1,56 +1,54 @@
-# PHP 枚举
+## [中文文档](https://github.com/yinfuyuan/php-enum/wiki/Home)
 
-PHPEnum是为PHP开发人员准备的枚举类库。其想法来源于 [Java枚举](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html) 并利用PHP的特性巧妙的实现单值枚举和多值枚举。PHPEnum与Laravel集成非常方便。
+# PHPEnum
 
-## 版本
+PHPEnum is an enumeration class library for PHP developers. The idea comes from [Java enumeration](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html), and using the PHP features to implement single-value enumeration and multi-value enumeration. PHPEnum runs in most PHP applications. It is easily integrated with Laravel.
 
-#### [Version-3.x](https://github.com/yinfuyuan/php-enum/wiki/Home-CN)
+## Version
 
-依赖 PHP version 8.*
+#### [Version-3.* document](https://github.com/yinfuyuan/php-enum/wiki/Home)
 
-从 Version-3.0 起在 Version-1.3 的基础上在主分支进行新功能开发 [3.x](https://github.com/yinfuyuan/php-enum/projects/3)
+This version rely on PHP version 8.* in [main branch](https://github.com/yinfuyuan/php-enum) to see [PHPEnum 3.x](https://github.com/yinfuyuan/php-enum/projects/3)
 
-此版本支持PHP8 会引入强类型约束增强枚举的安全性
+Support for PHP8 in this release will introduce strong type constraints to enhance the security of enumerations.
 
-#### [Version-2.x](https://github.com/yinfuyuan/php-enum/wiki/Version-2.x-CN)
+#### [Version-2.* document](https://github.com/yinfuyuan/php-enum/wiki/Version-2.x)
 
-依赖 PHP version 7.*
+This version rely on PHP version 7.* in [2.x branch](https://github.com/yinfuyuan/php-enum/tree/2.x) to see [PHPEnum 2.x](https://github.com/yinfuyuan/php-enum/projects/2)
 
-从 Version-2.0 起在 Version-1.3 的基础上独立出一个新的分支 [2.x](https://github.com/yinfuyuan/php-enum/projects/2) 以保持对 PHP version 7.* 的支持
+This version uses the syntax of PHP7, and some of the new features will be developed on this version.
 
-此版本使用PHP7的语法，部分新功能会在此版本上进行开发
+#### [Version-1.* document](https://github.com/yinfuyuan/php-enum/wiki/Version-1.x)
 
-#### [Version-1.x](https://github.com/yinfuyuan/php-enum/wiki/Version-1.x-CN)
+This version rely on PHP version 5.6+ in [1.x branch](https://github.com/yinfuyuan/php-enum/tree/1.x) to see [PHPEnum 1.x](https://github.com/yinfuyuan/php-enum/projects/1)
 
-依赖 PHP version 5.6+
+Since V1.3, the whole project has been reconstructed, the closure and security of enumeration classes have been increased, the implementation of list enumeration has been enhanced, and some methods have been renamed.
 
-从 Version-1.3 开始从主分支上独立出一个分支 [1.x](https://github.com/yinfuyuan/php-enum/projects/1) 以保持对 PHP version 5.6+ 的支持
+#### [Version-1.2 document](https://github.com/yinfuyuan/php-enum/wiki/Version-1.2-CN)
 
-从 Version-1.3 开始在 Version-1.2 的基础上进行了重构，真正在PHP version 5.6 环境上开发的
+This version relies on PHP Version 5.6+ (it actually runs in PHP Version 7.0+) and is no longer being maintained. Please upgrade to Version 1.3 and above as soon as possible.
 
-实现的功能大体没变，增加了枚举类的封闭性和安全性，增强了列表枚举的实现，也对大量的方法进行重新命名
+This version, [ListEnum](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/ListEnum.php) function is not perfect, and that is why there will be in the new version looks useless subclasses of [ArrayEnum](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/ArrayEnum.php)
 
-#### [Version-1.2](https://github.com/yinfuyuan/php-enum/wiki/Version-1.2-CN)
+## Enum Class
 
-依赖 PHP version 5.6+
+PHPEnum contains three core enumeration classes, which are:
 
-这个版本比较特殊，由于是在 PHP version 7.0 上开发的，导致有少部分语法是 PHP version 7.0 的，在 PHP version 5.6 并不能运行。
-这个版本不在维护，并会在未来的计划中废弃，请尽快升级到 Version-1.3 及以上版本。
-在这个版本中，列表枚举功能并不完善，这也是 [数组枚举](https://github.com/yinfuyuan/php-enum/blob/master/src/ArrayEnum.php) 产生的原因
+- [Enum](https://github.com/yinfuyuan/php-enum/blob/master/src/Enum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/master/tests/EnumTest.php) This is a single-valued enumeration class, which is also the base class, and the enumeration class inherits this class
+- [ListEnum](https://github.com/yinfuyuan/php-enum/blob/master/src/ListEnum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/master/tests/ListEnumTest.php) This is a multi-valued enumeration class based on a single-valued enumeration class implementation that it can define any number of properties
+- [ArrayEnum](https://github.com/yinfuyuan/php-enum/blob/master/src/ArrayEnum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/master/tests/ArrayEnumTest.php) This is an implementation class of multi-value enumeration with predefined key and Value properties based on the enumeration scenario of the two most commonly used property values
 
-## 枚举类
+The single-valued and multi-valued values mentioned here refer to the attribute values. In fact, there is no single-valued or multi-valued enumeration itself, but due to the nature of the language, there is no good way to implement it in a class.
 
-PHPEnum包含三个核心枚举类，分别为：
+## Getting Started
 
-- [基础枚举](https://github.com/yinfuyuan/php-enum/blob/master/src/Enum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/master/tests/EnumTest.php) 这是一个单值枚举类，也是一个基础类，枚举类都会集成此类
-- [列表枚举](https://github.com/yinfuyuan/php-enum/blob/master/src/ListEnum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/master/tests/ListEnumTest.php) 这是一个基于单值枚举类实现的多值枚举类，可以定义任意数量的属性
-- [数组枚举](https://github.com/yinfuyuan/php-enum/blob/master/src/ArrayEnum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/master/tests/ArrayEnumTest.php) 这是一个基于多值枚举实现的两值枚举类，也是列表枚举的快速实现，内置了key和value两个属性
+Let's take an example of an enumeration that represents the user's gender to see how each enumeration is used and different.
 
-这里所说的单值和多值的值是指属性值，其实枚举本身没有单值和多值之分，但在PHP的枚举实现中，大多是没有属性这个概念的，所以在这里进行了区分。
+#### ArrayEnum
 
-### 快速开始
+_ArrayEnum defined array need to pay attention to all the constant values need to be defined as an array of two elements, otherwise the system will throw an [InvalidConstructException](https://github.com/yinfuyuan/php-enum/blob/master/src/Exceptions/InvalidConstructException.php)_
 
-**首先让我们定义一个用户性别的枚举，它的定义方式与普通常量并没有什么区别:**
+First, we define user gender enumeration based on array enumeration, which is defined in the same way as normal constant definition:
 
     class UserGenderEnum extends \PhpEnum\ArrayEnum
     {
@@ -58,77 +56,148 @@ PHPEnum包含三个核心枚举类，分别为：
         const FEMALE = [2, 'female'];
     }
 
-**当我们定义好枚举后，让我们看看数组枚举为我们提供了哪些功能：**
+Once we have defined the user gender enumeration, let's take a look at what array enumeration provides for us:
 
-当我们想获取一个男性的枚举实例时，我们可以通过下面任意一个方法，获取到的枚举实例始终为同一个。
+1. When we want to get a male enumeration instance, we can always get the same enumeration instance through any of the following methods
 
-    UserGenderEnum::MALE() // 只会缓存当前实例
-    UserGenderEnum::ofEnumName('MALE') // 会缓存所有实例
-    UserGenderEnum::ofKey(1) // 会缓存所有实例
-    UserGenderEnum::ofValue('male') // 会缓存所有实例
 
-当我们想获取枚举名称或属性值时，我们可以这样做
+    UserGenderEnum::MALE() // Only the current instance is cached
+    UserGenderEnum::ofEnumName('MALE') // All instances are cached
+    UserGenderEnum::ofKey(1) // All instances are cached
+    UserGenderEnum::ofValue('male') // All instances are cached
+
+2. We can do this when we want to get an enumeration name or property value
+
 
 	UserGenderEnum::MALE()->name() // string(4) "MALE"
 	UserGenderEnum::MALE()->getKey() // int(1)
 	UserGenderEnum::MALE()->getValue() // string(4) "male"
 
-当我们想比较一个属性时，我们可以这样做
+3. When we want to compare a property, we can do this
+
 
 	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
 	UserGenderEnum::MALE()->keyEquals(1) // bool(true)
 	UserGenderEnum::MALE()->valueEquals('male') // bool(true)
 
-当我们想要验证前端传递的数据是否正确时，枚举可以很快速的实现它
+4. We can do this when we want to verify that the data passed through the front end is correct
 
-	UserGenderEnum::containsEnumName('MALE') // bool(true)
-	UserGenderEnum::containsKey(1) // bool(true)
-	UserGenderEnum::containsValue('male') // bool(true)
 
-可能有的时候我们无法得到一个具体的值去验证，比如在Laravel验证器中，我们需要得到一个字符串进行验证
+	UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
+	UserGenderEnum::containsKey(1) // int(1) Returns the number of enumerations found
+	UserGenderEnum::containsValue('male') // int(1) Returns the number of enumerations found
 
+5. There may be times when we can't get a specific value to validate, for example in the Laravel validator, we need to get a string to validate, just do it
+
+
+    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
 	implode(',', UserGenderEnum::getProperties('key')) // string(3) "1,2"
 	implode(',', UserGenderEnum::getProperties('value')) // string(11) "male,female"
 
 
-**通过上面的示例我们可以了解到了枚举的强大，不管是横向的数据还是纵向数据，不管是单个属性还是全部数据，我们都可以轻松读取
-但是你可能会有疑问，这些方法中出现的key和value是什么，我可以自己定义吗，我可以定义单个或多个属性值吗? 答案是完全可以**
+We've seen some of the ArrayEnum features in the above example, but you might find that the predefined property names Key and Value are not friendly to understanding what they mean in different scenarios, so you need to understand the use of the following ListEnum.
 
-**上面的枚举是以数组枚举为基类，当需要自定义属性时，应该以列表枚举为基类，下面我们来重新定义用户性别枚举**
+#### ListEnum
 
-	class UserGenderEnum extends \PhpEnum\ListEnum
-	{
-	    const MALE   = [1, 'male', 'man'];
-	    const FEMALE = [2, 'female', 'woman'];
+_ListEnum must be to define the protected constructor listEnumConstruct when using it, and the ListEnum constant values must be an not empty array and array length must be equals with the number of constructor parameters number, otherwise the system will throw an [InvalidConstructException](https://github.com/yinfuyuan/php-enum/blob/master/src/Exceptions/InvalidConstructException.php)_
 
-	    private $id;
-	    private $name;
-	    private $alias;
+This time let's define the user gender enumeration based on the ListEnum, this time in addition to defining constants, we use the custom attribute name ID and name, and assign them by constructor
 
-	    protected function listEnumConstruct($id = null, $name = null, $alias = null)
-	    {
-	        $this->id = $id;
-	        $this->name = $name;
-	        $this->alias = $alias;
-	    }
-	}
+    class UserGenderEnum extends \PhpEnum\ListEnum
+    {
+        const MALE   = [1, 'male'];
+        const FEMALE = [2, 'female'];
+    
+        private $id;
+        private $name;
+    
+        protected function listEnumConstruct($id, $name)
+        {
+            $this->id = $id;
+            $this->name = $name;
+        }
+    }
 
-**这次我们定义常量数组时多加了一个数组元素，之后我们为每个元素都定义了一个属性作为载体并在构造方法中为其赋值
-除此之外我们无需再进行其他的定义，就可以直接使用上面示例给到的所有方法，如：**
+After we define the user gender enumeration, all the functions we have demonstrated in the ArrayEnum above will also take effect here, only we need to change the key into ID and the value into name, such as:
 
-当我们想获取一个男性的枚举实例时，我们可以通过下面任意一个方法，获取到的枚举实例始终为同一个。
+1. When we want to get a male enumeration instance, we can always get the same enumeration instance through any of the following methods
 
-    UserGenderEnum::MALE() // 只会缓存当前实例
-    UserGenderEnum::ofEnumName('MALE') // 会缓存所有实例
-    UserGenderEnum::ofId(1) // 会缓存所有实例
-    UserGenderEnum::ofName('male') // 会缓存所有实例
-    UserGenderEnum::ofAlias('man') // 会缓存所有实例
 
-当我们想获取枚举名称或属性值时，我们可以这样做
+    UserGenderEnum::MALE()
+    UserGenderEnum::ofEnumName('MALE')
+    UserGenderEnum::ofId(1)
+    UserGenderEnum::ofName('male')
+
+2. We can do this when we want to get an enumeration name or property value
+
 
 	UserGenderEnum::MALE()->name() // string(4) "MALE"
 	UserGenderEnum::MALE()->getId() // int(1)
 	UserGenderEnum::MALE()->getName() // string(4) "male"
-	UserGenderEnum::MALE()->getAlias() // string(3) "man"
 
-**其他的方法就不一一列举了，赶快下载进行体验吧！**
+3. When we want to compare a property, we can do this
+
+
+	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
+	UserGenderEnum::MALE()->idEquals(1) // bool(true)
+	UserGenderEnum::MALE()->nameEquals('male') // bool(true)
+
+4. We can do this when we want to verify that the data passed through the front end is correct
+
+
+	UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
+	UserGenderEnum::containsId(1) // int(1) Returns the number of enumerations found
+	UserGenderEnum::containsName('male') // int(1) Returns the number of enumerations found
+
+5. We can do this when we need to get a string
+
+
+    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
+	implode(',', UserGenderEnum::getProperties('id')) // string(3) "1,2"
+	implode(',', UserGenderEnum::getProperties('name')) // string(11) "male,female"
+
+#### Enum
+
+_The Enum is single-value enumeration with only the attribute name and the attribute value. The Enum does not limit the type of the attribute value, but at the same time, the attribute value is always a whole and cannot be further subdivided_
+
+This time let's define the user gender enumeration based on the base enumeration, which is the same definition as the ArrayEnum
+
+    class UserGenderEnum extends \PhpEnum\Enum
+    {
+        const MALE   = [1, 'male'];
+        const FEMALE = [2, 'female'];
+    }
+
+Once we've defined the user gender enumeration, let's take a look at what the base enumeration provides us with (note that the attribute value [1, 'male'] in the base enumeration can only be used as a whole)：
+
+1. When we want to get a male enumeration instance, we can always get the same enumeration instance through any of the following methods
+
+
+    UserGenderEnum::MALE()
+    UserGenderEnum::ofEnumName('MALE')
+    UserGenderEnum::ofEnumValue([1, 'male'])
+
+2. We can do this when we want to get an enumeration name or property value
+
+
+	UserGenderEnum::MALE()->name() // string(4) "MALE"
+	UserGenderEnum::MALE()->value() // array(2) {[0]=>int(1)[1]=>string(4) "male"}
+
+3. When we want to compare a property, we can do this
+
+
+	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
+	UserGenderEnum::MALE()->enumValueEquals([1, 'male']) // bool(true)
+
+4. We can do this when we want to verify that the data passed through the front end is correct
+
+
+	UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
+	UserGenderEnum::containsValue([1, 'male']') // int(1) Returns the number of enumerations found
+
+5. We can do this when we need to get a string
+
+
+    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
+
+Here is the end of the document, three different types of enumeration provide different functions, according to the actual use of the scenario to choose the use
