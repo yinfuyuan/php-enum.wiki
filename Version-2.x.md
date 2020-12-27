@@ -37,38 +37,38 @@ Once we have defined the user gender enumeration, let's take a look at what arra
 1. When we want to get a male enumeration instance, we can always get the same enumeration instance through any of the following methods
 
 
-    UserGenderEnum::MALE() // Only the current instance is cached
-    UserGenderEnum::ofEnumName('MALE') // All instances are cached
-    UserGenderEnum::ofKey(1) // All instances are cached
-    UserGenderEnum::ofValue('male') // All instances are cached
+        UserGenderEnum::MALE() // Only the current instance is cached
+        UserGenderEnum::ofEnumName('MALE') // All instances are cached
+        UserGenderEnum::ofKey(1) // All instances are cached
+        UserGenderEnum::ofValue('male') // All instances are cached
 
 2. We can do this when we want to get an enumeration name or property value
 
 
-	UserGenderEnum::MALE()->name() // string(4) "MALE"
-	UserGenderEnum::MALE()->getKey() // int(1)
-	UserGenderEnum::MALE()->getValue() // string(4) "male"
+        UserGenderEnum::MALE()->name() // string(4) "MALE"
+        UserGenderEnum::MALE()->getKey() // int(1)
+        UserGenderEnum::MALE()->getValue() // string(4) "male"
 
 3. When we want to compare a property, we can do this
 
 
-	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
-	UserGenderEnum::MALE()->keyEquals(1) // bool(true)
-	UserGenderEnum::MALE()->valueEquals('male') // bool(true)
+        UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
+        UserGenderEnum::MALE()->keyEquals(1) // bool(true)
+        UserGenderEnum::MALE()->valueEquals('male') // bool(true)
 
 4. We can do this when we want to verify that the data passed through the front end is correct
 
 
-	UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
-	UserGenderEnum::containsKey(1) // int(1) Returns the number of enumerations found
-	UserGenderEnum::containsValue('male') // int(1) Returns the number of enumerations found
+        UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
+        UserGenderEnum::containsKey(1) // int(1) Returns the number of enumerations found
+        UserGenderEnum::containsValue('male') // int(1) Returns the number of enumerations found
 
 5. There may be times when we can't get a specific value to validate, for example in the Laravel validator, we need to get a string to validate, just do it
 
 
-    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
-	implode(',', UserGenderEnum::getProperties('key')) // string(3) "1,2"
-	implode(',', UserGenderEnum::getProperties('value')) // string(11) "male,female"
+        implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
+        implode(',', UserGenderEnum::getProperties('key')) // string(3) "1,2"
+        implode(',', UserGenderEnum::getProperties('value')) // string(11) "male,female"
 
 
 We've seen some of the ArrayEnum features in the above example, but you might find that the predefined property names Key and Value are not friendly to understanding what they mean in different scenarios, so you need to understand the use of the following ListEnum.
@@ -99,38 +99,38 @@ After we define the user gender enumeration, all the functions we have demonstra
 1. When we want to get a male enumeration instance, we can always get the same enumeration instance through any of the following methods
 
 
-    UserGenderEnum::MALE()
-    UserGenderEnum::ofEnumName('MALE')
-    UserGenderEnum::ofId(1)
-    UserGenderEnum::ofName('male')
+        UserGenderEnum::MALE()
+        UserGenderEnum::ofEnumName('MALE')
+        UserGenderEnum::ofId(1)
+        UserGenderEnum::ofName('male')
 
 2. We can do this when we want to get an enumeration name or property value
 
 
-	UserGenderEnum::MALE()->name() // string(4) "MALE"
-	UserGenderEnum::MALE()->getId() // int(1)
-	UserGenderEnum::MALE()->getName() // string(4) "male"
+        UserGenderEnum::MALE()->name() // string(4) "MALE"
+        UserGenderEnum::MALE()->getId() // int(1)
+        UserGenderEnum::MALE()->getName() // string(4) "male"
 
 3. When we want to compare a property, we can do this
 
 
-	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
-	UserGenderEnum::MALE()->idEquals(1) // bool(true)
-	UserGenderEnum::MALE()->nameEquals('male') // bool(true)
+        UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
+        UserGenderEnum::MALE()->idEquals(1) // bool(true)
+        UserGenderEnum::MALE()->nameEquals('male') // bool(true)
 
 4. We can do this when we want to verify that the data passed through the front end is correct
 
 
-	UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
-	UserGenderEnum::containsId(1) // int(1) Returns the number of enumerations found
-	UserGenderEnum::containsName('male') // int(1) Returns the number of enumerations found
+        UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
+        UserGenderEnum::containsId(1) // int(1) Returns the number of enumerations found
+        UserGenderEnum::containsName('male') // int(1) Returns the number of enumerations found
 
 5. We can do this when we need to get a string
 
 
-    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
-	implode(',', UserGenderEnum::getProperties('id')) // string(3) "1,2"
-	implode(',', UserGenderEnum::getProperties('name')) // string(11) "male,female"
+        implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
+        implode(',', UserGenderEnum::getProperties('id')) // string(3) "1,2"
+        implode(',', UserGenderEnum::getProperties('name')) // string(11) "male,female"
 
 #### Enum
 
@@ -149,31 +149,31 @@ Once we've defined the user gender enumeration, let's take a look at what the ba
 1. When we want to get a male enumeration instance, we can always get the same enumeration instance through any of the following methods
 
 
-    UserGenderEnum::MALE()
-    UserGenderEnum::ofEnumName('MALE')
-    UserGenderEnum::ofEnumValue([1, 'male'])
+        UserGenderEnum::MALE()
+        UserGenderEnum::ofEnumName('MALE')
+        UserGenderEnum::ofEnumValue([1, 'male'])
 
 2. We can do this when we want to get an enumeration name or property value
 
 
-	UserGenderEnum::MALE()->name() // string(4) "MALE"
-	UserGenderEnum::MALE()->value() // array(2) {[0]=>int(1)[1]=>string(4) "male"}
+        UserGenderEnum::MALE()->name() // string(4) "MALE"
+        UserGenderEnum::MALE()->value() // array(2) {[0]=>int(1)[1]=>string(4) "male"}
 
 3. When we want to compare a property, we can do this
 
 
-	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
-	UserGenderEnum::MALE()->enumValueEquals([1, 'male']) // bool(true)
+        UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
+        UserGenderEnum::MALE()->enumValueEquals([1, 'male']) // bool(true)
 
 4. We can do this when we want to verify that the data passed through the front end is correct
 
 
-	UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
-	UserGenderEnum::containsValue([1, 'male']') // int(1) Returns the number of enumerations found
+        UserGenderEnum::containsEnumName('MALE') // int(1) Returns the number of enumerations found
+        UserGenderEnum::containsValue([1, 'male']') // int(1) Returns the number of enumerations found
 
 5. We can do this when we need to get a string
 
 
-    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
+        implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
 
 Here is the end of the document, three different types of enumeration provide different functions, according to the actual use of the scenario to choose the use

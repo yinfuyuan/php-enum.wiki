@@ -61,38 +61,38 @@ _定义数组枚举时需要注意所有的常量值都需要定义为有两个�
 1. 当我们想获取一个男性的枚举实例时，我们可以通过下面任意一个方法，获取到的枚举实例始终为同一个
 
 
-    UserGenderEnum::MALE() // 只会缓存当前实例
-    UserGenderEnum::ofEnumName('MALE') // 会缓存所有实例
-    UserGenderEnum::ofKey(1) // 会缓存所有实例
-    UserGenderEnum::ofValue('male') // 会缓存所有实例
+        UserGenderEnum::MALE() // 只会缓存当前实例
+        UserGenderEnum::ofEnumName('MALE') // 会缓存所有实例
+        UserGenderEnum::ofKey(1) // 会缓存所有实例
+        UserGenderEnum::ofValue('male') // 会缓存所有实例
 
 2. 当我们想获取枚举名称或属性值时，我们可以这样做
 
 
-	UserGenderEnum::MALE()->name() // string(4) "MALE"
-	UserGenderEnum::MALE()->getKey() // int(1)
-	UserGenderEnum::MALE()->getValue() // string(4) "male"
+        UserGenderEnum::MALE()->name() // string(4) "MALE"
+        UserGenderEnum::MALE()->getKey() // int(1)
+        UserGenderEnum::MALE()->getValue() // string(4) "male"
 
 3. 当我们想比较一个属性时，我们可以这样做
 
 
-	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
-	UserGenderEnum::MALE()->keyEquals(1) // bool(true)
-	UserGenderEnum::MALE()->valueEquals('male') // bool(true)
+        UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
+        UserGenderEnum::MALE()->keyEquals(1) // bool(true)
+        UserGenderEnum::MALE()->valueEquals('male') // bool(true)
 
 4. 当我们想要验证前端传递的数据是否正确时，枚举可以很快速的实现它
 
 
-	UserGenderEnum::containsEnumName('MALE') // int(1) 返回查找到的枚举数量
-	UserGenderEnum::containsKey(1) // int(1) 返回查找到的枚举数量
-	UserGenderEnum::containsValue('male') // int(1) 返回查找到的枚举数量
+        UserGenderEnum::containsEnumName('MALE') // int(1) 返回查找到的枚举数量
+        UserGenderEnum::containsKey(1) // int(1) 返回查找到的枚举数量
+        UserGenderEnum::containsValue('male') // int(1) 返回查找到的枚举数量
 
 5. 可能有的时候我们无法得到一个具体的值去验证，比如在Laravel验证器中，我们需要得到一个字符串进行验证，只需要这么做
 
 
-    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
-	implode(',', UserGenderEnum::getProperties('key')) // string(3) "1,2"
-	implode(',', UserGenderEnum::getProperties('value')) // string(11) "male,female"
+        implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
+        implode(',', UserGenderEnum::getProperties('key')) // string(3) "1,2"
+        implode(',', UserGenderEnum::getProperties('value')) // string(11) "male,female"
 
 
 通过上面的示例我们了解到了数组枚举部分功能的用法，但你可能觉得预定义的属性名称key和value
@@ -124,38 +124,38 @@ _定义列表枚举时需要注意必须要定义protected修饰的构造方法l
 1. 当我们想获取一个男性的枚举实例时，我们可以通过下面任意一个方法，获取到的枚举实例始终为同一个。
 
 
-    UserGenderEnum::MALE() // 只会缓存当前实例
-    UserGenderEnum::ofEnumName('MALE') // 会缓存所有实例
-    UserGenderEnum::ofId(1) // 会缓存所有实例
-    UserGenderEnum::ofName('male') // 会缓存所有实例
+        UserGenderEnum::MALE() // 只会缓存当前实例
+        UserGenderEnum::ofEnumName('MALE') // 会缓存所有实例
+        UserGenderEnum::ofId(1) // 会缓存所有实例
+        UserGenderEnum::ofName('male') // 会缓存所有实例
 
 2. 当我们想获取枚举名称或属性值时，我们可以这样做
 
 
-	UserGenderEnum::MALE()->name() // string(4) "MALE"
-	UserGenderEnum::MALE()->getId() // int(1)
-	UserGenderEnum::MALE()->getName() // string(4) "male"
+        UserGenderEnum::MALE()->name() // string(4) "MALE"
+        UserGenderEnum::MALE()->getId() // int(1)
+        UserGenderEnum::MALE()->getName() // string(4) "male"
 
 3. 当我们想比较一个属性时，我们可以这样做
 
 
-	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
-	UserGenderEnum::MALE()->idEquals(1) // bool(true)
-	UserGenderEnum::MALE()->nameEquals('male') // bool(true)
+        UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
+        UserGenderEnum::MALE()->idEquals(1) // bool(true)
+        UserGenderEnum::MALE()->nameEquals('male') // bool(true)
 
 4. 当我们想要验证前端传递的数据是否正确时，枚举可以很快速的实现它
 
 
-	UserGenderEnum::containsEnumName('MALE') // int(1) 返回查找到的枚举数量
-	UserGenderEnum::containsId(1) // int(1) 返回查找到的枚举数量
-	UserGenderEnum::containsName('male') // int(1) 返回查找到的枚举数量
+        UserGenderEnum::containsEnumName('MALE') // int(1) 返回查找到的枚举数量
+        UserGenderEnum::containsId(1) // int(1) 返回查找到的枚举数量
+        UserGenderEnum::containsName('male') // int(1) 返回查找到的枚举数量
 
 5. 可能有的时候我们无法得到一个具体的值去验证，比如在Laravel验证器中，我们需要得到一个字符串进行验证，只需要这么做
 
 
-    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
-	implode(',', UserGenderEnum::getProperties('id')) // string(3) "1,2"
-	implode(',', UserGenderEnum::getProperties('name')) // string(11) "male,female"
+        implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
+        implode(',', UserGenderEnum::getProperties('id')) // string(3) "1,2"
+        implode(',', UserGenderEnum::getProperties('name')) // string(11) "male,female"
 
 列表枚举的实现多是参考JAVA枚举，但由于JAVA本身是在语言层面对枚举功能做的支持，定义JAVA枚举元素就是在定义构造方法，这些在PHP中无法支持，
 所以只能用数组来代替，有兴趣可以看一下 [Java枚举](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html)
@@ -177,31 +177,31 @@ _基础枚举是单值枚举，只有属性名称name和属性值value，基础�
 1. 当我们想获取一个男性的枚举实例时，我们可以通过下面任意一个方法，获取到的枚举实例始终为同一个
    
 
-    UserGenderEnum::MALE() // 只会缓存当前实例
-    UserGenderEnum::ofEnumName('MALE') // 会缓存所有实例
-    UserGenderEnum::ofEnumValue([1, 'male']) // 会缓存所有实例
+        UserGenderEnum::MALE() // 只会缓存当前实例
+        UserGenderEnum::ofEnumName('MALE') // 会缓存所有实例
+        UserGenderEnum::ofEnumValue([1, 'male']) // 会缓存所有实例
 
 2. 当我们想获取枚举名称或属性值时，我们可以这样做
 
 
-	UserGenderEnum::MALE()->name() // string(4) "MALE"
-	UserGenderEnum::MALE()->value() // array(2) {[0]=>int(1)[1]=>string(4) "male"}
+        UserGenderEnum::MALE()->name() // string(4) "MALE"
+        UserGenderEnum::MALE()->value() // array(2) {[0]=>int(1)[1]=>string(4) "male"}
 
 3. 当我们想比较一个属性时，我们可以这样做
 
 
-	UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
-	UserGenderEnum::MALE()->enumValueEquals([1, 'male']) // bool(true)
+        UserGenderEnum::MALE()->enumNameEquals('MALE') // bool(true)
+        UserGenderEnum::MALE()->enumValueEquals([1, 'male']) // bool(true)
 
 4. 当我们想要验证前端传递的数据是否正确时，枚举可以很快速的实现它
 
 
-	UserGenderEnum::containsEnumName('MALE') // int(1) 返回查找到的枚举数量
-	UserGenderEnum::containsValue([1, 'male']') // int(1) 返回查找到的枚举数量
+        UserGenderEnum::containsEnumName('MALE') // int(1) 返回查找到的枚举数量
+        UserGenderEnum::containsValue([1, 'male']') // int(1) 返回查找到的枚举数量
 
 5. 当我们需要得到一个字符串时，可以这样做
 
 
-    implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
+        implode(',', UserGenderEnum::names()) // string(11) "MALE,FEMALE"
 
 到这里枚举常用的功能就介绍完了，三种不同类型的枚举提供不同的功能，要根据实际的使用场景进行选择使用
