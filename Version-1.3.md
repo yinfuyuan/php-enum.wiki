@@ -1,18 +1,18 @@
-## [中文文档](https://github.com/yinfuyuan/php-enum/wiki/Version-2.x-CN)
+## [中文文档](https://github.com/yinfuyuan/php-enum/wiki/Home/Version-1.3-CN)
 
 # PHPEnum
 
 PHPEnum is an enumeration class library for PHP developers. The idea comes from [Java enumeration](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html), and using the PHP features to implement single-value enumeration and multi-value enumeration. PHPEnum runs in most PHP applications. It is easily integrated with Laravel.
 
-This version rely on PHP version 7.* in [2.x branch](https://github.com/yinfuyuan/php-enum/tree/2.x) to see [PHPEnum 2.x](https://github.com/yinfuyuan/php-enum/projects/2)
+This version rely on PHP version 5.6+ in [1.x branch](https://github.com/yinfuyuan/php-enum/tree/1.x) to see [PHPEnum 1.x](https://github.com/yinfuyuan/php-enum/projects/1)
 
 ## Enum Class
 
 PHPEnum contains three core enumeration classes, which are:
 
-- [Enum](https://github.com/yinfuyuan/php-enum/blob/2.x/src/Enum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/2.x/tests/EnumTest.php) This is a single-valued enumeration class, which is also the base class, and the enumeration class inherits this class
-- [ListEnum](https://github.com/yinfuyuan/php-enum/blob/2.x/src/ListEnum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/2.x/tests/ListEnumTest.php) This is a multi-valued enumeration class based on a single-valued enumeration class implementation that it can define any number of properties
-- [ArrayEnum](https://github.com/yinfuyuan/php-enum/blob/2.x/src/ArrayEnum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/2.x/tests/ArrayEnumTest.php) This is an implementation class of multi-value enumeration with predefined key and Value properties based on the enumeration scenario of the two most commonly used property values
+- [Enum](https://github.com/yinfuyuan/php-enum/blob/1.x/src/Enum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/1.x/tests/EnumTest.php) This is a single-valued enumeration class, which is also the base class, and the enumeration class inherits this class
+- [ListEnum](https://github.com/yinfuyuan/php-enum/blob/1.x/src/ListEnum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/1.x/tests/ListEnumTest.php) This is a multi-valued enumeration class based on a single-valued enumeration class implementation that it can define any number of properties
+- [ArrayEnum](https://github.com/yinfuyuan/php-enum/blob/1.x/src/ArrayEnum.php) - [tests](https://github.com/yinfuyuan/php-enum/blob/1.x/tests/ArrayEnumTest.php) This is an implementation class of multi-value enumeration with predefined key and Value properties based on the enumeration scenario of the two most commonly used property values
 
 The single-valued and multi-valued values mentioned here refer to the attribute values. In fact, there is no single-valued or multi-valued enumeration itself, but due to the nature of the language, there is no good way to implement it in a class.
 
@@ -22,7 +22,7 @@ Let's take an example of an enumeration that represents the user's gender to see
 
 #### ArrayEnum
 
-_ArrayEnum defined array need to pay attention to all the constant values need to be defined as an array of two elements, otherwise the system will throw an [InvalidConstructException](https://github.com/yinfuyuan/php-enum/blob/2.x/src/Exceptions/InvalidConstructException.php)_
+_ArrayEnum defined array need to pay attention to all the constant values need to be defined as an array of two elements, otherwise the system will throw an [InvalidConstructException](https://github.com/yinfuyuan/php-enum/blob/1.x/src/Exceptions/InvalidConstructException.php)_
 
 First, we define user gender enumeration based on array enumeration, which is defined in the same way as normal constant definition:
 
@@ -75,7 +75,7 @@ We've seen some of the ArrayEnum features in the above example, but you might fi
 
 #### ListEnum
 
-_ListEnum must be to define the protected constructor listEnumConstruct when using it, and the ListEnum constant values must be an not empty array and array length must be equals with the number of constructor parameters number, otherwise the system will throw an [InvalidConstructException](https://github.com/yinfuyuan/php-enum/blob/2.x/src/Exceptions/InvalidConstructException.php)_
+_ListEnum must be to define the protected constructor listEnumConstruct when using it, and the ListEnum constant values must be an not empty array and array length must be equals with the number of constructor parameters number, otherwise the system will throw an [InvalidConstructException](https://github.com/yinfuyuan/php-enum/blob/1.x/src/Exceptions/InvalidConstructException.php)_
 
 This time let's define the user gender enumeration based on the ListEnum, this time in addition to defining constants, we use the custom attribute name ID and name, and assign them by constructor
 

@@ -1,18 +1,18 @@
-## [English Document](https://github.com/yinfuyuan/php-enum/wiki/Version-2.x)
+## [English Document](https://github.com/yinfuyuan/php-enum/Version-1.3)
 
 # PHP 枚举
 
 PHPEnum是为PHP开发人员准备的枚举类库。其想法来源于 [Java枚举](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html) 并利用PHP的特性实现了单值枚举和多值枚举。PHPEnum与Laravel集成非常方便。
 
-此版本依赖 PHP version 7.* 在 [2.x分支](https://github.com/yinfuyuan/php-enum/tree/2.x) 上进行开发 详见 [PHPEnum 2.x](https://github.com/yinfuyuan/php-enum/projects/2)
+此版本依赖 PHP version 5.6+ 在 [1.x分支](https://github.com/yinfuyuan/php-enum/tree/1.x) 上进行开发 详见 [PHPEnum 1.x](https://github.com/yinfuyuan/php-enum/projects/1)
 
 ## 枚举类
 
 PHPEnum包含三个核心枚举类，分别为：
 
-- [基础枚举](https://github.com/yinfuyuan/php-enum/blob/2.x/src/Enum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/2.x/tests/EnumTest.php) 这是一个单值枚举类，也是一个基础类，枚举类都会继承此类
-- [列表枚举](https://github.com/yinfuyuan/php-enum/blob/2.x/src/ListEnum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/2.x/tests/ListEnumTest.php) 这是一个基于单值枚举类实现的多值枚举类，可以定义任意数量的属性
-- [数组枚举](https://github.com/yinfuyuan/php-enum/blob/2.x/src/ArrayEnum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/2.x/tests/ArrayEnumTest.php) 这是一个多值枚举的实现类，基于最常用的两个属性值的枚举场景预定义了key和value两个属性
+- [基础枚举](https://github.com/yinfuyuan/php-enum/blob/1.x/src/Enum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/1.x/tests/EnumTest.php) 这是一个单值枚举类，也是一个基础类，枚举类都会继承此类
+- [列表枚举](https://github.com/yinfuyuan/php-enum/blob/1.x/src/ListEnum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/1.x/tests/ListEnumTest.php) 这是一个基于单值枚举类实现的多值枚举类，可以定义任意数量的属性
+- [数组枚举](https://github.com/yinfuyuan/php-enum/blob/1.x/src/ArrayEnum.php) - [测试用例](https://github.com/yinfuyuan/php-enum/blob/1.x/tests/ArrayEnumTest.php) 这是一个多值枚举的实现类，基于最常用的两个属性值的枚举场景预定义了key和value两个属性
 
 这里所说的单值和多值的值是指属性值，其实枚举本身没有单值和多值之分，但由于语言特性，没有很好的办法将其在一个类中实现。
 
@@ -22,7 +22,7 @@ PHPEnum包含三个核心枚举类，分别为：
 
 #### 数组枚举
 
-_定义数组枚举时需要注意所有的常量值都需要定义为有两个元素的数组，否则系统将会抛出一个[异常](https://github.com/yinfuyuan/php-enum/blob/2.x/src/Exceptions/InvalidConstructException.php)_
+_定义数组枚举时需要注意所有的常量值都需要定义为有两个元素的数组，否则系统将会抛出一个[异常](https://github.com/yinfuyuan/php-enum/blob/1.x/src/Exceptions/InvalidConstructException.php)_
 
 首先我们基于数组枚举来定义用户性别枚举，它的定义方式与普通的常量定义一样：
 
@@ -76,7 +76,7 @@ _定义数组枚举时需要注意所有的常量值都需要定义为有两个�
 
 #### 列表枚举
 
-_定义列表枚举时需要注意必须要定义protected修饰的构造方法listEnumConstruct，枚举常量值必须为非空数组且长度要与构造方法参数的个数完全一致，否则系统将会抛出一个[异常](https://github.com/yinfuyuan/php-enum/blob/2.x/src/Exceptions/InvalidConstructException.php)_
+_定义列表枚举时需要注意必须要定义protected修饰的构造方法listEnumConstruct，枚举常量值必须为非空数组且长度要与构造方法参数的个数完全一致，否则系统将会抛出一个[异常](https://github.com/yinfuyuan/php-enum/blob/1.x/src/Exceptions/InvalidConstructException.php)_
 
 这次让我们基于列表枚举来定义用户性别枚举, 这次除了定义常量外，我们使用了自定义的属性名称id和name，并通过构造方法为其赋值
 
