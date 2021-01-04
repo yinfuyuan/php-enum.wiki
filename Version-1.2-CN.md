@@ -10,6 +10,8 @@
 受PHP的浮点类型精度影响，当枚举的属性包含浮点类型值时,不应该信任任何基于该浮点类型比对或查寻的结果。详见 [浮点精度描述](https://www.php.net/manual/en/language.types.float.php)
 在同一个枚举对象中包含相同的枚举常量值时，应该在定义和使用的过程中都使用前缀进行分组使用，否则你不应该信任使用具有相同枚举常量值对比或查找的结果。
 
+此版本依赖 PHP version 7.1.0+
+
 * ### 基础枚举 [源码](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/Enum.php) [测试用例](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/tests/EnumTest.php)
 
 基础枚举为单值类型枚举，枚举类没有对枚举常量值进行强制类型约束，但你应该使每组枚举常量值的类型始终相同。

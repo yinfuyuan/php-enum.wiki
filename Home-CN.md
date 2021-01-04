@@ -4,9 +4,11 @@
 
 PHPEnum是为PHP开发人员准备的枚举类库。其想法来源于 [Java枚举](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html) 并利用PHP的特性实现了单值枚举和多值枚举。PHPEnum与Laravel集成非常方便。
 
-[Version-1.3 文档](https://github.com/yinfuyuan/php-enum/wiki/Version-1.3-CN) 依赖 PHP version 5.6
+如果您正在使用旧版本，你可以通过下面的链接找到正确的文档
 
-[Version-1.2 文档](https://github.com/yinfuyuan/php-enum/wiki/Version-1.2-CN) 依赖 PHP version 7.0
+- [Version-1.3 文档](https://github.com/yinfuyuan/php-enum/wiki/Version-1.3-CN) 依赖 PHP version 5.6
+
+- [Version-1.2 文档](https://github.com/yinfuyuan/php-enum/wiki/Version-1.2-CN) 依赖 PHP version 7.1
 
 ## 快速开始
 

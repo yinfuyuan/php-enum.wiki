@@ -4,7 +4,11 @@
 
 PHPEnum is an enumeration class library for PHP developers. The idea comes from [Java enumeration](https://docs.oracle.com/javase/8/docs/api/java/lang/Enum.html), and using the PHP features to implement single-value enumeration and multi-value enumeration. PHPEnum runs in most PHP applications. It is easily integrated with Laravel.
 
-This version rely on PHP version 5.6+ in [1.x branch](https://github.com/yinfuyuan/php-enum/tree/1.x) to see [PHPEnum 1.x](https://github.com/yinfuyuan/php-enum/projects/1)
+requires PHP version 5.6+
+
+## Install
+
+    composer require phpenum/phpenum 1.3
 
 ## Enum Class
 

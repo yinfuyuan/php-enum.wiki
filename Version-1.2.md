@@ -2,13 +2,15 @@
 
 ## Install
 
-    $ composer require phpenum/phpenum 1.2
+    composer require phpenum/phpenum 1.2
     
 ## Document
 
 All enumeration classes are abstract classes. Enumeration classes are constructed in a protected way that cannot be instantiated and can only be obtained through the methods provided by enumeration classes.
 Because of PHP's floating-point type precision, when an enumerated property contains a floating-point type value, you should not trust any alignment or lookup based on that floating-point type. See [floating point precision](https://www.php.net/manual/en/language.types.float.php) .
 If you have the same enumeration constant value in the same enumeration object, you should use prefixes in both the definition and the use of the group, otherwise you should not trust the results of a comparison or lookup with the same enumeration constant value.
+
+requires PHP version 7.1.0+
 
 * ### Enum [src](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/src/Enum.php) [tests](https://github.com/yinfuyuan/php-enum/blob/v1.2.1/tests/EnumTest.php)
 
